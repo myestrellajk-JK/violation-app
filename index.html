@@ -779,7 +779,7 @@ button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visi
   <div class="app-header-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 2-5h12l2 5M3 12h18v6H3zM5 18v2m14-2v2M7 15h2m6 0h2"/><path d="M2 5V2h4m12 0h4v3M2 21v1h4m12 0h4v-1"/></svg></div>
   <div style="flex:1">
     <div class="cy-brand">TRAFFIC // FIELD OPS</div><div class="app-header-title">차량 위반 관리</div>
-    <div class="app-header-sub" id="hsub">교통안전 모니터링 · TF 벌점제</div>
+    <div class="app-header-sub" id="hsub">교통안전 모니터링</div>
   </div>
   <div class="app-header-badge" id="header-badge" style="display:none">0</div>
   <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="밝은 화면으로 전환" aria-label="밝은 화면으로 전환">DAY</button>
@@ -1207,80 +1207,18 @@ var ADMIN_CONTACT = '안전기획부 (내선 ____)';
 
 var viols=[], selT=[], curSev='low', expId=null, delId=null, editId=null;
 
-/* ===== TF 벌점 누적제 (사내 교통안전 세칙 개정안 별첨8) ===== */
-var TF_PTS = {speeding:15, speeding_over:20, reckless:30, centerline:30, right_pass:30, signal:15, crosswalk:15,
-  phone:15, smoking:15, parking_bad:10, parking_double:10, parking_dis:10, parking_fire:10, oneway:10, unauth:10,
-  overload:10, cargo_ride:10, helmet:10, bike_slope:10, headlight:5, seatbelt:5, breakdown:5, no_contact:5, etc:0};
-var TF_IMM = {drunk:1, unlicensed:1, obstruct:1};   // 즉시 3단계
-var TF_STAGE = [
-  {n:'관심',  c:'#5F6670', b:'#EEF0F2', act:'기록 · 출입문 안내 (제재 없음)'},
-  {n:'1단계', c:'#9A6A00', b:'#FFF4D6', act:'경고 통보 · 안전교육'},
-  {n:'2단계', c:'#B54A00', b:'#FDE9DA', act:'사내 운전 1개월 정지 / 사외 출입제한 1개월'},
-  {n:'3단계', c:'#A32D2D', b:'#FCEBEB', act:'사내 운전 3개월 정지 / 출입제한 3개월 · 안전심의위원회'}
-];
-function tfEntryPts(types){ var p=0, imm=false; (types||[]).forEach(function(t){ if(TF_IMM[t]) imm=true; else p+=(TF_PTS[t]||0); }); return {p:p, imm:imm}; }
-function tfStage(p, imm){ if(imm||p>=60) return 3; if(p>=40) return 2; if(p>=20) return 1; return 0; }
-function tfOffender(plate){
-  plate=String(plate||'').replace(/\s/g,'').toUpperCase(); if(!plate) return null;
-  var lim=Date.now()-365*86400000, n=0, p=0, imm=false, last=null, list=[];
-  viols.forEach(function(v){
-    if(String(v.plate).replace(/\s/g,'').toUpperCase()!==plate) return;
-    if(new Date(v.timestamp).getTime()<lim) return;
-    var e=tfEntryPts(v.types); n++; p+=e.p; if(e.imm) imm=true; list.push(v);
-    if(!last||v.timestamp>last) last=v.timestamp;
-  });
-  if(!n) return null;
-  return {n:n, p:p, imm:imm, stage:tfStage(p,imm), last:last, list:list};
-}
-function tfBadge(st){ var s=TF_STAGE[st]; return '<span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;background:'+s.b+';color:'+s.c+';border:1px solid '+s.c+'44">'+s.n+'</span>'; }
+/* 벌점제 시행 보류: 확정 및 예상 벌점 계산/표시 금지. */
 function tfPlate(){
-  var el=document.getElementById('tf-plate-status'); if(!el) return;
-  var plate=(document.getElementById('fp').value||'').trim();
-  if(plate.length<4){ el.style.display='none'; return; }
-  var o=tfOffender(plate);
-  el.style.display='block';
-  if(!o){ el.style.background='#EAF3DE'; el.style.color='#3B6D11'; el.innerHTML='최근 1년 위반 이력 없음'; tfPreview(); return; }
-  var s=TF_STAGE[o.stage];
-  el.style.background=s.b; el.style.color=s.c;
-  var recent=o.list.slice().sort(function(a,b){ return b.timestamp<a.timestamp?-1:1; }).slice(0,3).map(function(v){
-    var d=new Date(v.timestamp); return (d.getMonth()+1)+'/'+d.getDate()+' '+typeLabels(v.types); }).join(' · ');
-  el.innerHTML='<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b>누적 '+tfBadge(o.stage)+'</b>'
-    +'<span>최근 1년 '+o.n+'회 · '+(o.imm?'즉시 3단계 항목 포함':o.p+'점')+'</span></div>'
-    +'<div style="font-size:11.5px;margin-top:4px;opacity:.9">'+escHtml(s.act)+'</div>'
-    +'<div style="font-size:11px;margin-top:3px;opacity:.75">'+escHtml(recent)+'</div>';
-  tfPreview();
+  var el=document.getElementById('tf-plate-status'); if(!el)return;
+  var plate=String(document.getElementById('fp').value||'').replace(/\s/g,'').toUpperCase();
+  if(plate.length<4){el.style.display='none';return;}
+  var limit=Date.now()-365*86400000;
+  var n=viols.filter(function(v){return String(v.plate||'').replace(/\s/g,'').toUpperCase()===plate && new Date(v.timestamp).getTime()>=limit;}).length;
+  el.style.display='block'; el.style.background='var(--surface-2)'; el.style.color='var(--ink)';
+  el.textContent='최근 1년 위반 이력 '+n+'건';
 }
-function tfPreview(){
-  var el=document.getElementById('tf-pts'); if(!el) return;
-  if(!selT.length){ el.style.display='none'; return; }
-  var e=tfEntryPts(selT), o=tfOffender(document.getElementById('fp').value);
-  var tot=(o?o.p:0)+e.p, st=tfStage(tot, e.imm||(o&&o.imm)), s=TF_STAGE[st];
-  el.style.display='block';
-  el.innerHTML='<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'
-    +'<span style="font-weight:700">이번 벌점 '+(e.imm?'<span style="color:#A32D2D">즉시 3단계</span>':e.p+'점')+'</span>'
-    +'<span style="color:#8e8e93">→ 저장 후</span>'+tfBadge(st)
-    +'<span style="font-size:11.5px;color:'+s.c+'">'+escHtml(s.act)+'</span></div>';
-}
-function renderTFStageCard(){
-  var el=document.getElementById('tf-stagecard'); if(!el) return;
-  var plates={}; viols.forEach(function(v){ plates[String(v.plate).replace(/\s/g,'').toUpperCase()]=1; });
-  var rows=Object.keys(plates).map(function(p){ var o=tfOffender(p); return o?{plate:p,o:o}:null; }).filter(Boolean)
-    .sort(function(a,b){ return b.o.stage-a.o.stage || b.o.p-a.o.p; });
-  var cnt=[0,0,0,0]; rows.forEach(function(r){ cnt[r.o.stage]++; });
-  var rep=rows.filter(function(r){ return r.o.n>=2; }).length;
-  el.innerHTML='<div class="card"><div class="card-header"><div class="card-header-title">TF 벌점 누적 현황 (최근 1년)</div>'
-    +'<div class="card-header-sub">반복 위반율 '+(rows.length?Math.round(rep/rows.length*100):0)+'% · 2단계 이상은 출입문 차단 대상</div></div>'
-    +'<div style="padding:12px 16px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px">'
-    +TF_STAGE.map(function(s,i){ return '<div style="background:'+s.b+';border-radius:8px;padding:8px;text-align:center"><div style="font-size:11px;color:'+s.c+';font-weight:700">'+s.n+'</div><div style="font-size:20px;font-weight:700;color:'+s.c+'">'+cnt[i]+'</div></div>'; }).join('')
-    +'</div><div style="padding:0 16px 12px">'
-    +(!rows.length?'<div class="empty" style="padding:1rem">데이터 없음</div>':rows.slice(0,12).map(function(r){
-        return '<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:0.5px solid #eee;font-size:13px">'
-          +'<span style="font-family:monospace;font-weight:700;flex:1">'+escHtml(r.plate)+'</span>'
-          +'<span style="color:#888">'+r.o.n+'회</span><span style="min-width:44px;text-align:right">'+(r.o.imm?'즉시':r.o.p+'점')+'</span>'+tfBadge(r.o.stage)+'</div>';
-      }).join(''))
-    +'</div></div>';
-}
-
+function tfPreview(){var el=document.getElementById('tf-pts');if(el){el.style.display='none';el.textContent='';}}
+function renderTFStageCard(){var el=document.getElementById('tf-stagecard');if(el){el.style.display='none';el.textContent='';}}
 
 function normalizeRow(r){
   var sevMap = {'주의':'low','경고':'mid','심각':'high'};
@@ -2271,7 +2209,7 @@ function init(){
 }
 
 function updHdr(){
-  document.getElementById('hsub').textContent='교통안전 모니터링 · TF 벌점제 · 총 '+viols.length+'건';
+  document.getElementById('hsub').textContent='교통안전 모니터링 · 총 '+viols.length+'건';
   var badge = document.getElementById('header-badge');
   if(badge){
     var hs = viols.filter(function(v){ return v.severity==='high'; }).length;
@@ -4915,14 +4853,6 @@ function showToast(msg,type){
   var _rp=updateRulePreview; updateRulePreview=function(){ _rp.apply(this,arguments); tfPreview(); };
   var _rs=renderStats; renderStats=function(){ _rs.apply(this,arguments); renderTFStageCard(); };
   var _ds=doSave; doSave=async function(){ await _ds.apply(this,arguments); tfPlate(); tfPreview(); };
-  var _bn=buildNotifyText; buildNotifyText=function(entry){
-    var t=_bn.apply(this,arguments), o=tfOffender(entry.plate), e=tfEntryPts(entry.types);
-    var add=[];
-    add.push('· 벌점 : '+(e.imm?'즉시 3단계 항목':e.p+'점'));
-    if(o) add.push('· 누적 : 최근 1년 '+o.n+'회 / '+(o.imm?'즉시 항목 포함':o.p+'점')+' → '+TF_STAGE[o.stage].n+' ('+TF_STAGE[o.stage].act+')');
-    t=t.replace(/\n· 조치 : $/, '\n'+add.join('\n')+'\n· 조치 : ');
-    return t+'\n※ 본 통보는 안전부문(회사) 명의로 발송됩니다. 이의신청은 통보일부터 7일 이내 안전심의위원회로 하시기 바랍니다.';
-  };
   document.addEventListener('DOMContentLoaded',function(){
     var fp=document.getElementById('fp'); if(fp) fp.addEventListener('input',function(){ clearTimeout(fp._t); fp._t=setTimeout(tfPlate,250); });
   });
@@ -4942,12 +4872,12 @@ function qPlateChanged(){var p=document.getElementById('fp').value.trim().toUppe
 function qOrgCandidate(){var box=document.getElementById('q-org-suggest'), p=document.getElementById('fp').value.trim().toUpperCase();box.replaceChildren();var matches=viols.filter(function(v){return String(v.plate||'').replace(/\s/g,'').toUpperCase()===p&&v.org;}).sort(function(a,b){return new Date(b.timestamp)-new Date(a.timestamp);});var org=matches.length?matches[0].org:'';if(!org||!p){box.hidden=true;return;}box.hidden=false;var t=document.createElement('span');t.textContent='최근 이력 소속: '+org;var btn=document.createElement('button');btn.className='q-link';btn.textContent=document.getElementById('forg').value===org?'적용됨':'적용';btn.onclick=function(){document.getElementById('forg').value=org;qOrgCandidate();qDetailsUI();};box.append(t,btn);}
 function qDetailsUI(){var org=document.getElementById('forg').value, rep=document.getElementById('fr').value;document.getElementById('q-details-label').textContent=[org,rep,SEV[curSev].l,qTimeLabel].filter(Boolean).join(' · ');}
 function qFavBuild(){var counts={};try{counts=JSON.parse(localStorage.getItem('traffic_quick_type_counts_v1')||'{}')||{};}catch(e){} var defaults=['parking_bad','parking_double','speeding','seatbelt','helmet','phone'];qFavIds=VT.map(function(v){return v.id;}).sort(function(a,b){return (Number(counts[b])||0)-(Number(counts[a])||0)||(defaults.indexOf(a)<0?999:defaults.indexOf(a))-(defaults.indexOf(b)<0?999:defaults.indexOf(b));}).slice(0,6);qFavRender();}
-function qFavRender(){var box=document.getElementById('q-favs');box.replaceChildren();qFavIds.forEach(function(id){var v=VT.find(function(x){return x.id===id;});if(!v)return;var b=document.createElement('button');b.type='button';b.className='q-fav'+(selT.includes(id)?' on':'');b.setAttribute('aria-pressed',selT.includes(id));var t=document.createElement('span');t.textContent=(selT.includes(id)?'✓ ':'')+v.label;var pts=document.createElement('small');pts.textContent=TF_IMM[id]?'즉시 3단계':(TF_PTS[id]||0)+'점';b.append(t,pts);b.onclick=function(){togT(id);};box.appendChild(b);});document.getElementById('q-selected-count').textContent=selT.length?selT.length+'개 선택':'복수 선택';}
+function qFavRender(){var box=document.getElementById('q-favs');box.replaceChildren();qFavIds.forEach(function(id){var v=VT.find(function(x){return x.id===id;});if(!v)return;var b=document.createElement('button');b.type='button';b.className='q-fav'+(selT.includes(id)?' on':'');b.setAttribute('aria-pressed',selT.includes(id));var t=document.createElement('span');t.textContent=(selT.includes(id)?'✓ ':'')+v.label;b.append(t);b.onclick=function(){togT(id);};box.appendChild(b);});document.getElementById('q-selected-count').textContent=selT.length?selT.length+'개 선택':'복수 선택';}
 function qRecordTypes(ids){try{var c=JSON.parse(localStorage.getItem('traffic_quick_type_counts_v1')||'{}')||{};ids.forEach(function(id){c[id]=(Number(c[id])||0)+1;});localStorage.setItem('traffic_quick_type_counts_v1',JSON.stringify(c));}catch(e){}}
-function qReady(){var btn=document.getElementById('savebtn'), rest=document.getElementById('rest-form');if(!btn)return;var missing=[];if(!document.getElementById('fp').value.trim())missing.push('차량번호');if(!_entryLat||!_entryLng)missing.push('위치');if(!selT.length)missing.push('위반 유형');var busy=qPhotoPending||qMetaPending||_ocrInProgress;btn.disabled=!!(qSaving||busy||qUncertain);btn.textContent=qSaving?'저장 중…':qUncertain?'저장 결과 확인 필요':busy?'사진 인식 중…':'저장하고 다음 점검';rest.setAttribute('aria-busy',qSaving?'true':'false');rest.classList.toggle('q-uncertain',!!qUncertain);rest.querySelectorAll(':scope > .q-panel').forEach(function(el){el.inert=!!(qSaving||qUncertain);});var r=document.getElementById('q-ready');r.textContent=qSaving?'서버 응답 확인 중':qUncertain?'저장 중복 방지를 위해 이력 확인 필요':busy?'사진 처리 중 · 유형 선택은 가능':missing.length?missing.join(' · ')+' 필요':'저장 준비 완료 · '+(function(){var e=tfEntryPts(selT),o=tfOffender(document.getElementById('fp').value),st=tfStage(e.p+(o?o.p:0),e.imm||(o&&o.imm));return (e.imm?'즉시 3단계':e.p+'점')+' · '+TF_STAGE[st].n;})()+' · 번호판 확인';}
+function qReady(){var btn=document.getElementById('savebtn'), rest=document.getElementById('rest-form');if(!btn)return;var missing=[];if(!document.getElementById('fp').value.trim())missing.push('차량번호');if(!_entryLat||!_entryLng)missing.push('위치');if(!selT.length)missing.push('위반 유형');var busy=qPhotoPending||qMetaPending||_ocrInProgress;btn.disabled=!!(qSaving||busy||qUncertain);btn.textContent=qSaving?'저장 중…':qUncertain?'저장 결과 확인 필요':busy?'사진 인식 중…':'저장하고 다음 점검';rest.setAttribute('aria-busy',qSaving?'true':'false');rest.classList.toggle('q-uncertain',!!qUncertain);rest.querySelectorAll(':scope > .q-panel').forEach(function(el){el.inert=!!(qSaving||qUncertain);});var r=document.getElementById('q-ready');r.textContent=qSaving?'서버 응답 확인 중':qUncertain?'저장 중복 방지를 위해 이력 확인 필요':busy?'사진 처리 중 · 유형 선택은 가능':missing.length?missing.join(' · ')+' 필요':'저장 준비 완료 · 번호판 확인';}
 function qNotify(){if(qLast)showNotifyModal(qLast);}
 function qCommit(entry){if(!viols.some(function(v){return v.id===entry.id;}))viols.unshift(entry);markMine(entry.id);qLast=entry;qCount++;qRecordTypes(entry.types);document.getElementById('q-count').textContent='이번 점검 '+qCount+'건';var last=document.getElementById('q-last');last.hidden=false;document.getElementById('q-last-label').textContent='✓ '+entry.plate+' 저장 완료';qGeneration++;qLocRequest++;qPhotoPending=0;qMetaPending=0;_ocrInProgress=false;qUncertain=null;qKnownPlate='';['fp','fr','fn','fdetail','forg','fz'].forEach(function(id){document.getElementById(id).value='';});entryPhotos=[];renderPhotoPreview();showOcrStatus('hide');setPlateHint('hide');qManualTime=false;qTimeLabel='등록 시각 자동';setDefaultDT();qTimeUI();selT=[];curSev='low';resetEntryLocation();buildTG();buildSev();updateRulePreview();buildOrgList();qFavBuild();qOrgCandidate();qDetailsUI();document.getElementById('q-details').open=false;document.getElementById('q-all-types').open=false;document.getElementById('ferr').style.display='none';updHdr();renderHist();renderStats();tfPlate();tfPreview();qReady();window.scrollTo({top:0,behavior:'smooth'});}
-function qSaveRecovery(){var eb=document.getElementById('ferr');eb.style.display='block';eb.textContent='서버 저장 결과를 확인하지 못했습니다. 입력을 유지합니다. 중복 벌점 방지를 위해 서버 이력을 확인하세요. ';var b=document.createElement('button');b.className='q-link';b.textContent='서버 이력 확인';b.onclick=async function(){if(qSaving||!qUncertain)return;qSaving=true;qReady();b.disabled=true;var pending=qUncertain;var data=await ld();qSaving=false;var found=data.find(function(v){return String(v.id)===String(pending.id);});if(found){qCommit(pending);showToast('서버에 저장된 기록 확인 완료','ok');}else{b.disabled=false;eb.firstChild.textContent='저장 기록을 확인하지 못했습니다. 서버 연결 및 이력을 별도로 확인하세요. ';qReady();if(!eb.querySelector('.q-retry')){var retry=document.createElement('button');retry.className='q-link q-retry';retry.textContent='미저장 확인 후 재시도 허용';retry.onclick=function(){if(confirm('서버에 이 기록이 저장되지 않았음을 확인했습니까? 중복 벌점이 발생할 수 있습니다.')){qUncertain=null;eb.style.display='none';qReady();}};eb.appendChild(retry);}}};eb.appendChild(b);}
+function qSaveRecovery(){var eb=document.getElementById('ferr');eb.style.display='block';eb.textContent='서버 저장 결과를 확인하지 못했습니다. 입력을 유지합니다. 중복 등록 방지를 위해 서버 이력을 확인하세요. ';var b=document.createElement('button');b.className='q-link';b.textContent='서버 이력 확인';b.onclick=async function(){if(qSaving||!qUncertain)return;qSaving=true;qReady();b.disabled=true;var pending=qUncertain;var data=await ld();qSaving=false;var found=data.find(function(v){return String(v.id)===String(pending.id);});if(found){qCommit(pending);showToast('서버에 저장된 기록 확인 완료','ok');}else{b.disabled=false;eb.firstChild.textContent='저장 기록을 확인하지 못했습니다. 서버 연결 및 이력을 별도로 확인하세요. ';qReady();if(!eb.querySelector('.q-retry')){var retry=document.createElement('button');retry.className='q-link q-retry';retry.textContent='미저장 확인 후 재시도 허용';retry.onclick=function(){if(confirm('서버에 이 기록이 저장되지 않았음을 확인했습니까? 중복 기록이 발생할 수 있습니다.')){qUncertain=null;eb.style.display='none';qReady();}};eb.appendChild(retry);}}};eb.appendChild(b);}
 var qOldRule=updateRulePreview;updateRulePreview=function(){qOldRule.apply(this,arguments);qFavRender();qReady();};
 var qOldSev=buildSev;buildSev=function(){qOldSev.apply(this,arguments);qDetailsUI();};
 var qOldOrg=buildOrgList;buildOrgList=function(){qOldOrg.apply(this,arguments);qOrgCandidate();};
