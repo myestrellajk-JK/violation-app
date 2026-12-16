@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#ffffff">
-<title>차량 위반 관리 시스템</title>
+<meta name="theme-color" content="#080e16">
+<title>TRAFFIC // FIELD OPS — 교통점검앱 TF</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f5f3; color: #1a1a18; font-size: 14px; }
@@ -676,6 +676,96 @@
 
   /* ── 빠른입력/탭 등 버튼 라운드 통일감 ── */
   .period-nav{ border-radius: var(--r-sm) !important; padding: 5px !important; }
+
+/* QUICK ENTRY — 기존 공통 테마 상속 */
+#tab-entry .q-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+#tab-entry .section-title{margin:2px 0 0!important;font-size:22px!important}.q-kicker{font-size:10px;font-weight:800;letter-spacing:1.3px;color:var(--muted)}
+.q-count{font-size:12px;font-weight:700;color:var(--ocean);background:var(--ocean-soft);border-radius:99px;padding:7px 10px;white-space:nowrap}
+.q-panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:9px;box-shadow:var(--shadow-sm)}
+.q-panel[hidden],.q-org[hidden]{display:none!important}.q-panel summary,#q-all-types summary{display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;list-style:none;font-size:13px;font-weight:700;min-height:26px}.q-panel summary::-webkit-details-marker,#q-all-types summary::-webkit-details-marker{display:none}
+.q-muted{font-size:11px;color:var(--muted);font-weight:500}.q-inside{padding-top:12px}.q-session b{margin-left:7px;color:var(--ocean)}.q-link{border:0;background:transparent;color:var(--ocean);font:inherit;font-size:12px;font-weight:700;padding:6px;cursor:pointer}
+.q-step{display:flex;align-items:center;gap:8px;margin-bottom:9px;font-size:14px}.q-step>span{color:var(--ocean);font-size:12px;font-weight:800;background:var(--ocean-soft);border-radius:7px;padding:5px 7px}.q-step>b{flex:1}.q-step>small{font-size:11px;color:var(--muted);font-weight:600}
+.q-actions{display:flex;gap:7px}.q-actions>button{flex:1}.q-camera,.q-secondary{border:1px solid var(--line);border-radius:10px;padding:11px 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;min-height:42px;background:var(--surface-2);color:var(--ink)}.q-camera{background:var(--navy);color:var(--surface);border-color:transparent;flex:1.5!important}.q-drop{padding:8px 0;text-align:center;font-size:10px;color:var(--muted);cursor:pointer}.q-drop.drag-over{background:var(--ocean-soft)}
+#tab-entry .photo-grid{grid-template-columns:repeat(2,minmax(0,100px));margin-top:0;gap:6px}#tab-entry .photo-wrap{aspect-ratio:1.6}.q-plate{display:flex;align-items:center;gap:7px;margin-top:8px}.q-plate input{min-width:0;flex:1;letter-spacing:1px!important;font-size:17px!important}.q-plate input::placeholder{font:12px inherit;letter-spacing:0;font-size:12px}.q-org{margin-top:6px;font-size:12px;color:var(--ink-soft);display:flex;align-items:center;justify-content:space-between;gap:5px}.q-org span{overflow-wrap:anywhere}
+#tab-entry #loc-card{padding:10px 12px!important;border-radius:14px!important}#loc-info{font-size:11px;color:var(--muted);margin-bottom:5px}#loc-zone-name{display:none}#q-loc-note{margin-top:6px}#q-loc-actions[hidden],#q-loc-note[hidden]{display:none!important}.q-loc .q-step{margin-bottom:4px}
+#q-favs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:8px}.q-fav{display:flex;align-items:center;justify-content:space-between;gap:5px;text-align:left;min-height:44px;padding:8px 9px;border:1px solid var(--line);border-radius:9px;background:var(--surface-2);color:var(--ink);font:inherit;font-size:12px;font-weight:600;cursor:pointer}.q-fav small{font-size:10px;color:var(--muted);white-space:nowrap}.q-fav.on{background:var(--ocean-soft);border-color:var(--ocean);color:var(--ocean)}#q-all-types{border-top:1px solid var(--line);padding-top:5px}#tgrid{padding-top:10px}.q-details .fblock{margin-bottom:10px!important}.q-save{position:sticky;bottom:calc(57px + env(safe-area-inset-bottom));z-index:20;background:var(--bg);padding:7px 0 5px;box-shadow:0 -8px 18px var(--bg);text-align:center}.q-save .savebtn{margin-top:5px;padding:13px!important}.q-save .savebtn:disabled{opacity:.55;cursor:wait}.q-last{display:flex;align-items:center;justify-content:space-between;color:var(--success);font-size:12px;gap:7px}.q-error{color:var(--accent-deep)!important}
+#tab-entry #rest-form[aria-busy=true]{pointer-events:none;opacity:.7}
+#tab-entry #rest-form.q-uncertain>.q-panel{pointer-events:none;opacity:.65}
+#tab-entry #rest-form.q-uncertain #ferr{position:relative;z-index:2}
+
+
+/* CYBERPUNK FIELD OPS — presentation layer, original entry/data workflow retained */
+:root {
+ --bg:#eaf0f4;--bg-grad:linear-gradient(155deg,#f1f5f8,#e4edf1);--surface:#fff;--surface-2:#edf4f6;
+ --ink:#102633;--ink-soft:#304c5b;--muted:#526c79;--line:#b9cbd4;--line-soft:#dbe5eb;
+ --accent:#007687;--accent-deep:#005460;--accent-soft:#d8f2f4;--navy:#153745;--ocean:#006b83;--ocean-soft:#d8f0f5;
+ --success:#137345;--success-soft:#dcefe4;--warning:#946300;--warning-soft:#fff1cc;
+ --hud:#006b83;--hud-hot:#9a6100;--hud-grid:rgba(0,90,110,.045);--hud-glow:rgba(0,100,120,.12);--hud-button:#142e3b;--hud-button-text:#f6e64d;
+ --r-sm:6px;--r-md:9px;--r-lg:10px;
+}
+[data-theme="dark"] {
+ color-scheme:dark;--bg:#080e16;--bg-grad:radial-gradient(ellipse at 92% 0%,#172737 0%,#080e16 54%);--surface:#111d29;--surface-2:#0c1620;
+ --ink:#e7f5f7;--ink-soft:#c0d8e0;--muted:#9ab0bd;--line:#2d4957;--line-soft:#203744;
+ --accent:#54f0e3;--accent-deep:#8affed;--accent-soft:#17393d;--navy:#def8f7;--ocean:#67e6fc;--ocean-soft:#13323e;
+ --success:#71f4a4;--success-soft:#143429;--warning:#f8e358;--warning-soft:#332b16;
+ --hud:#54f0e3;--hud-hot:#f9e646;--hud-grid:rgba(68,220,226,.045);--hud-glow:rgba(65,237,226,.16);--hud-button:#f9e646;--hud-button-text:#111721;
+ --shadow-sm:0 1px 0 #0005;--shadow-md:0 6px 20px #0005;--shadow-lg:0 14px 48px #0009;
+}
+body {background-image:linear-gradient(var(--hud-grid) 1px,transparent 1px),linear-gradient(90deg,var(--hud-grid) 1px,transparent 1px),var(--bg-grad)!important;background-size:28px 28px,28px 28px,100% 100%!important}
+.app-header{padding-inline:16px!important;border-bottom:1px solid var(--hud)!important;box-shadow:0 4px 16px var(--hud-glow)!important;background:var(--surface)!important}
+.app-header-icon{background:var(--surface-2)!important;border:1px solid var(--hud);border-radius:5px!important;color:var(--hud);box-shadow:0 0 14px var(--hud-glow)!important;position:relative}
+.app-header-icon svg,.btab-icon svg{width:24px;height:24px;display:block;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.app-header-title{font-size:17px!important;letter-spacing:.1px!important}.app-header-sub{font-size:10px!important}
+.cy-brand{font:700 9px/1.2 ui-monospace,monospace;color:var(--hud);letter-spacing:2px;margin-bottom:3px}
+.theme-toggle{border-radius:5px!important;color:var(--hud)!important;font-size:13px!important;font-family:ui-monospace,monospace!important;width:42px;height:38px}
+.app-content{padding-top:calc(87px + env(safe-area-inset-top))!important;padding-left:14px!important;padding-right:14px!important}
+.section-title{letter-spacing:-.3px!important;color:var(--ink)!important;font-weight:800!important}
+.q-kicker{font-family:ui-monospace,monospace;color:var(--hud)!important;font-size:10px;letter-spacing:2.1px!important}
+.q-head{border-bottom:1px solid var(--line);padding-bottom:10px;position:relative}.q-head:after{content:"";position:absolute;bottom:-1px;left:0;width:66px;height:2px;background:var(--hud)}
+.q-count{border:1px solid var(--hud);border-radius:4px!important;background:var(--surface-2)!important;color:var(--hud)!important;font-variant-numeric:tabular-nums}
+.q-panel,.card,.hitem,.scard,.ios-group,.stat-card-3d,#tab-entry #loc-card{border-radius:7px!important;background:var(--surface)!important;border:1px solid var(--line)!important;box-shadow:var(--shadow-sm)!important;position:relative}
+.q-panel{padding:12px!important;margin-bottom:9px;isolation:isolate}
+.q-panel:before,.stat-card-3d:before{content:"";position:absolute;left:-1px;top:-1px;width:22px;height:10px;border-left:2px solid var(--hud);border-top:2px solid var(--hud);border-radius:6px 0 0 0;pointer-events:none}
+.q-panel:after{content:"";position:absolute;right:-1px;bottom:-1px;width:13px;height:8px;border-right:1px solid var(--hud);border-bottom:1px solid var(--hud);border-radius:0 0 6px 0;pointer-events:none}
+.q-session:before,.q-details:before,.q-session:after,.q-details:after{opacity:.45}
+.q-step{gap:8px;margin-bottom:9px}.q-step>span{font:800 12px/1.2 ui-monospace,monospace;border:1px solid var(--hud);border-radius:3px!important;background:var(--surface-2)!important;color:var(--hud)!important;min-width:28px;text-align:center}.q-step>b{font-size:14px}.q-step>small{font-size:11px;color:var(--muted)!important}
+.q-muted,.q-drop{color:var(--muted)!important}.q-session b,.q-link{color:var(--hud)!important}.q-link{min-height:32px}
+.q-camera,.q-secondary,.q-fav,.savebtn{border-radius:5px!important;min-height:44px;letter-spacing:.1px}
+.q-camera{background:var(--hud-button)!important;color:var(--hud-button-text)!important;border:1px solid var(--hud)!important;font-weight:800;box-shadow:0 0 12px var(--hud-glow);position:relative}
+.q-secondary{background:var(--surface-2)!important;border-color:var(--line)!important;color:var(--ink)!important}
+.q-drop{border-bottom:1px dashed var(--line);margin-bottom:7px;padding:7px 0!important}
+.q-plate input{font-family:ui-monospace,'Pretendard',monospace!important;letter-spacing:1.5px!important;border-color:var(--hud)!important;font-weight:800;color:var(--ink)!important;background:var(--surface-2)!important}
+.q-fav{min-height:45px;border:1px solid var(--line)!important;background:var(--surface-2)!important;color:var(--ink)!important;font-size:12px;position:relative;transition:background .15s,border .15s}
+.q-fav.on{border-color:var(--hud)!important;background:var(--ocean-soft)!important;color:var(--hud)!important;box-shadow:inset 3px 0 var(--hud),0 0 8px var(--hud-glow)}.q-fav.on small{color:var(--hud)!important}
+.q-fav small{font-family:ui-monospace,'Pretendard',monospace;font-weight:700;font-variant-numeric:tabular-nums}.q-fav>span{min-width:0;overflow-wrap:break-word}
+#q-all-types summary,.q-panel summary{min-height:29px;color:var(--ink)}#q-all-types summary{padding:4px 0}
+.q-save{background:var(--bg)!important;border-top:1px solid var(--line);padding-top:7px!important;box-shadow:0 -5px 14px var(--bg)!important}
+.savebtn{background:var(--hud-button)!important;color:var(--hud-button-text)!important;box-shadow:0 0 15px var(--hud-glow)!important;font-weight:900!important;border:1px solid var(--hud)!important;position:relative}
+.savebtn:before{content:"";position:absolute;left:7px;top:7px;bottom:7px;width:3px;background:currentColor;opacity:.65}.savebtn:after{content:"›";position:absolute;right:13px;top:50%;transform:translateY(-53%);font-size:25px;line-height:1}
+.savebtn.ok{background:var(--success)!important;color:var(--bg)!important}.savebtn:disabled{opacity:.55!important;box-shadow:none!important}
+.bottom-tab{background:var(--surface)!important;border-top:1px solid var(--line)!important;box-shadow:0 -5px 20px #0002}
+.btab{padding:8px 0!important;min-height:55px;position:relative;font-size:11px!important;gap:4px!important}.btab.active{color:var(--hud)!important;background:var(--ocean-soft)!important}.btab.active:before{content:"";position:absolute;left:22%;right:22%;top:0;height:2px;background:var(--hud);box-shadow:0 0 8px var(--hud)}.btab.active .btab-icon{transform:none!important}
+input,select,textarea{border-radius:5px!important}input::placeholder,textarea::placeholder{color:var(--muted);opacity:.9}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--hud-hot)!important;outline-offset:2px}
+.pill,.sevbtn{border-radius:5px!important;min-height:42px}.period-nav,.period-btn,.custom-range{border-radius:5px!important}.period-btn.active{color:var(--hud)!important;border:1px solid var(--hud)}
+.card-header{padding:12px 15px!important;border-left:3px solid var(--hud)!important}.stat-val,.sval,.donut-total{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:-1px!important}.stat-card-3d{overflow:visible!important}.stat-card-glow{display:none!important}.stat-icon{border-radius:5px!important}
+.hdetail{background:var(--surface-2)!important}.htime,.dlbl,.ssub,.rcell-u,.earrow,.filt-cnt{color:var(--muted)!important}.dval{color:var(--ink)!important}
+#tf-pts{background:var(--surface-2)!important;border:1px solid var(--line);color:var(--ink)!important}
+.rule-preview{background:var(--ocean-soft)!important;border-color:var(--ocean)!important}.rule-preview-title{color:var(--ocean)!important}.rule-tag,.rbadge{background:var(--surface)!important;color:var(--ocean)!important;border-color:var(--line)!important}.rule-tag-num{color:var(--ocean)!important}
+.stats-sub-btn{background:var(--surface-2)!important;color:var(--muted)!important}.stats-sub-btn.active{background:var(--ocean-soft)!important;color:var(--hud)!important;box-shadow:inset 0 -2px var(--hud)!important}
+[data-theme="dark"] :is(#tab-history,#tab-stats,#tab-admin,#map-modal,#notify-modal,#carfind-modal) :is(div,section,table,td,th,button)[style*="background:#fff;"]{background:var(--surface)!important}
+[data-theme="dark"] :is(#tab-history,#tab-stats,#tab-admin,#map-modal,#notify-modal,#carfind-modal) :is(div,section,table,td,th,button)[style*="background:#ffffff;"]{background:var(--surface)!important}
+[data-theme="dark"] :is(#tab-history,#tab-stats,#tab-admin,#map-modal,#notify-modal,#carfind-modal) :is(div,section,table,td,th)[style*="background:#fafafa"], [data-theme="dark"] :is(#tab-history,#tab-stats,#tab-admin,#map-modal,#notify-modal,#carfind-modal) :is(div,section,table,td,th)[style*="background:#f5f5f3"], [data-theme="dark"] :is(#tab-history,#tab-stats,#tab-admin,#map-modal,#notify-modal,#carfind-modal) div[style*="background:#e8e8e5"]{background:var(--surface-2)!important}
+[data-theme="dark"] :is(#tab-history,#tab-stats,#tab-admin,#map-modal,#notify-modal,#carfind-modal) :is(div,span,p,td,th)[style*="color:#1c1c1e"], [data-theme="dark"] :is(#tab-history,#tab-stats,#tab-admin,#map-modal,#notify-modal,#carfind-modal) :is(div,span,p,td,th)[style*="color:#1a1a18"]{color:var(--ink)!important}
+[data-theme="dark"] .cat-lbl{color:var(--ink-soft)!important}
+[data-theme="dark"] #tf-pts>div>span:last-child{color:var(--ink-soft)!important}
+[data-theme="dark"] #tf-pts span[style*="color:#A32D2D"]{color:#ff858e!important}
+[data-theme="dark"] #ocr-status[style*="color: rgb(136, 136, 136)"]{color:#505050!important}
+#photo-preview .photo-wrap{border:1px solid var(--line);border-radius:4px!important}
+@media(min-width:760px){.app-content{max-width:670px!important}.app-header{padding-inline:max(20px,calc((100vw - 642px)/2))!important}.bottom-tab{padding-inline:max(0px,calc((100vw - 670px)/2))}.q-panel{padding:14px!important}.q-fav{font-size:13px;min-height:47px}}
+@media(max-width:360px){.app-content{padding-inline:9px!important}.q-panel{padding:10px!important}.q-fav{font-size:11px;padding:7px 6px}.app-header-title{font-size:15px!important}.app-header-sub{font-size:9px!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -686,126 +776,64 @@
 <body>
 <!-- 앱 헤더 -->
 <div class="app-header">
-  <div class="app-header-icon">🚗</div>
+  <div class="app-header-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 2-5h12l2 5M3 12h18v6H3zM5 18v2m14-2v2M7 15h2m6 0h2"/><path d="M2 5V2h4m12 0h4v3M2 21v1h4m12 0h4v-1"/></svg></div>
   <div style="flex:1">
-    <div class="app-header-title">차량 위반 관리</div>
-    <div class="app-header-sub" id="hsub">교통안전 모니터링</div>
+    <div class="cy-brand">TRAFFIC // FIELD OPS</div><div class="app-header-title">차량 위반 관리</div>
+    <div class="app-header-sub" id="hsub">교통안전 모니터링 · TF 벌점제</div>
   </div>
   <div class="app-header-badge" id="header-badge" style="display:none">0</div>
-  <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="다크모드 전환">🌙</button>
+  <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="밝은 화면으로 전환" aria-label="밝은 화면으로 전환">DAY</button>
 </div>
 
 <!-- 콘텐츠 영역 -->
 <div class="app-content">
 <div class="wrap">
 
-  <!-- ENTRY -->
+  <!-- ENTRY: QUICK MODE -->
   <div id="tab-entry" class="tc active">
-    <div class="section-title">위반 입력</div>
-
-    <!-- ⭐ 1단계: 사진 등록 (맨 위, 항상 활성) -->
-    <div id="photo-card" style="background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,0.08);border-left:4px solid #185FA5">
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
-        <div style="font-size:22px">📷</div>
-        <div style="flex:1">
-          <div style="font-size:14px;font-weight:700;color:#1c1c1e">1단계 · 사진 등록</div>
-          <div style="font-size:11px;color:#8e8e93">사진을 올리면 차량번호(OCR)와 위치(GPS)를 자동으로 읽어와요</div>
-        </div>
-        <div id="photo-status-badge" style="padding:3px 10px;border-radius:12px;background:#E6F1FB;color:#185FA5;font-size:11px;font-weight:600">미등록</div>
+    <div class="q-head"><div><div class="q-kicker">FIELD INSPECTION / TF</div><div class="section-title">빠른 위반 등록</div></div><span class="q-count" id="q-count">이번 점검 0건</span></div>
+    <details class="q-panel q-session" id="q-session"><summary><span>점검 활동 <b id="q-activity-label">미설정</b></span><span class="q-muted">변경 ▾</span></summary>
+      <div class="q-inside"><label class="fl">점검 활동 (선택 · 다음 기록에도 유지)</label><select id="factivity" onchange="onActivityChange();qSessionRemember()"><option value="">-- 선택해주세요 --</option></select>
+      <div id="activity-etc-block" style="display:none;margin-top:8px"><input type="text" id="factivity-etc" placeholder="기타 활동 내용" oninput="qSessionRemember()"></div>
+      <button class="q-link" onclick="qEndSession()">점검 종료 / 초기화</button></div>
+    </details>
+    <div id="q-last" class="q-panel q-last" hidden><span id="q-last-label"></span><button class="q-link" onclick="qNotify()">통보문 작성</button></div>
+    <div id="rest-form">
+      <div id="photo-card" class="q-panel q-photo">
+        <div class="q-step"><span>01</span><b>사진 · 차량번호</b><small id="photo-status-badge">미등록</small></div>
+        <div class="q-actions"><button class="q-camera" onclick="document.getElementById('q-camera-input').click()">📷 사진 촬영</button><button class="q-secondary" onclick="document.getElementById('photo-input').click()">앨범 / 파일</button></div>
+        <div id="photo-zone" class="q-drop" onclick="document.getElementById('photo-input').click()" ondragover="photoDragOver(event)" ondragleave="photoDragLeave(event)" ondrop="photoDrop(event)">사진 끌어놓기 · 붙여넣기 가능 (최대 2장)</div>
+        <input type="file" id="q-camera-input" accept="image/*" capture="environment" style="display:none" onchange="qCameraSelect(event)">
+        <input type="file" id="photo-input" accept="image/*" multiple style="display:none" onchange="photoFileSelect(event)">
+        <div class="photo-grid" id="photo-preview"></div><div id="ocr-status" style="display:none;margin-top:8px;font-size:12px;padding:8px 10px;border-radius:7px"></div>
+        <div class="q-plate"><input type="text" id="fp" class="plate-input" placeholder="차량번호 자동 인식 / 직접 입력" list="plate-list" autocomplete="off" maxlength="12" oninput="normalizePlate(this);qPlateChanged()"><button class="q-secondary" onclick="openCarFind()">조회</button></div>
+        <datalist id="plate-list"></datalist><div id="plate-ocr-hint" style="display:none;font-size:12px;margin-top:6px;padding:8px 11px;border-radius:7px"></div>
+        <div id="q-org-suggest" class="q-org" hidden></div>
+        <div id="tf-plate-status" style="display:none;margin-top:8px;padding:9px 11px;border-radius:8px;font-size:12px;line-height:1.45"></div>
       </div>
-      <div class="photo-zone" id="photo-zone"
-        onclick="document.getElementById('photo-input').click()"
-        ondragover="photoDragOver(event)"
-        ondragleave="photoDragLeave(event)"
-        ondrop="photoDrop(event)">
-        <div class="photo-zone-lbl">📷 클릭하거나 사진을 끌어다 놓으세요 <span style="font-weight:400;color:#aaa;font-size:11px">(최대 2장)</span></div>
-        <div class="photo-zone-sub">PC: 드래그&amp;드롭 · 클립보드 붙여넣기(Ctrl+V) · 모바일: 촬영 또는 앨범</div>
+      <div id="loc-card" class="q-panel q-loc">
+        <div class="q-step"><span>⌖</span><b id="q-loc-title">위치 미지정</b><small id="loc-status-badge">미지정</small><button class="q-link" onclick="qToggleLoc()" id="q-loc-toggle">변경</button></div>
+        <div id="loc-info" style="display:none"><span id="loc-zone-name"></span><span id="loc-coords"></span></div>
+        <div id="q-loc-actions" class="q-actions"><button class="q-secondary" onclick="startLocAuto()">📍 현재 위치</button><button class="q-secondary" onclick="startLocMap()">지도 선택</button></div>
+        <div id="q-loc-note" class="q-muted">촬영 시 GPS 자동 수집 · 기존 사진은 촬영 위치 우선</div>
       </div>
-      <input type="file" id="photo-input" accept="image/*" multiple style="display:none" onchange="photoFileSelect(event)">
-      <div class="photo-grid" id="photo-preview"></div>
-      <div id="ocr-status" style="display:none;margin-top:8px;font-size:12px;padding:8px 10px;border-radius:7px"></div>
-    </div>
-
-    <!-- 2단계: 위치 확인 (사진 EXIF 자동 / 실패 시 수동) -->
-    <div id="loc-card" style="background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,0.08);border-left:4px solid #E24B4A">
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
-        <div style="font-size:22px">📍</div>
-        <div style="flex:1">
-          <div style="font-size:14px;font-weight:700;color:#1c1c1e">2단계 · 위치 확인</div>
-          <div style="font-size:11px;color:#8e8e93">사진에 위치가 있으면 자동 지정돼요 · 없으면 아래에서 직접 지정</div>
-        </div>
-        <div id="loc-status-badge" style="padding:3px 10px;border-radius:12px;background:#FCEBEB;color:#A32D2D;font-size:11px;font-weight:600">미지정</div>
+      <div class="q-panel q-types"><div class="q-step"><span>02</span><b>위반 유형</b><small id="q-selected-count">복수 선택</small></div>
+        <div id="q-favs"></div><details id="q-all-types"><summary>전체 위반 유형 (27개) <span class="q-muted">▾</span></summary><div id="tgrid"></div></details>
+        <div class="rule-preview" id="rule-preview"><div class="rule-preview-title">해당 12대 수칙</div><div class="rule-preview-tags" id="rule-preview-tags"></div></div>
+        <div id="tf-pts" style="display:none;margin-top:8px;padding:9px 11px;border-radius:8px;background:#F4F6FA;font-size:12.5px"></div>
       </div>
-      <div id="loc-info" style="display:none;background:#EAF3DE;border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:12px;color:#3B6D11">
-        <div style="font-weight:600" id="loc-zone-name">-</div>
-        <div style="font-size:11px;color:#3B6D11;opacity:0.8;margin-top:2px" id="loc-coords">-</div>
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button onclick="startLocAuto()" style="flex:1;min-width:120px;padding:11px;border-radius:10px;border:none;background:#E24B4A;color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;box-shadow:0 1px 3px rgba(226,75,74,0.3)">📍 현재 위치 자동</button>
-        <button onclick="startLocMap()" style="flex:1;min-width:120px;padding:11px;border-radius:10px;border:1.5px solid #185FA5;background:#fff;color:#185FA5;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">🗺️ 지도에서 선택</button>
-      </div>
+      <details class="q-panel q-details" id="q-details"><summary><span>추가 정보 <span class="q-muted" id="q-details-label">필요할 때만</span></span><span class="q-muted">▾</span></summary><div class="q-inside">
+        <div class="fblock"><label class="fl">위반조직</label><input type="text" id="forg" placeholder="조직명 입력 또는 선택" list="org-list" autocomplete="off"><datalist id="org-list"></datalist></div>
+        <div class="fblock"><label class="fl">위반자 (확인된 경우만)</label><input type="text" id="fr" placeholder="이름" list="reporter-list" autocomplete="off"><datalist id="reporter-list"></datalist></div>
+        <div class="fblock"><label class="fl">위반일시 · <span id="q-time-source">등록 시각 자동</span></label><input type="datetime-local" id="fdt" onchange="qTimeManual()"></div>
+        <div class="fblock"><label class="fl">위반장소</label><input type="text" id="fz" placeholder="장소 입력 또는 선택" list="zone-list" autocomplete="off"><datalist id="zone-list"></datalist></div>
+        <div class="fblock"><label class="fl">심각도 (기존 기본값: 주의)</label><div class="sevrow" id="sevrow"></div></div>
+        <div class="fblock"><label class="fl">세부장소</label><input type="text" id="fdetail" placeholder="예: 3번 게이트 앞"></div>
+        <div class="fblock"><label class="fl">비고</label><textarea id="fn" placeholder="상황 설명, 특이사항 등"></textarea></div>
+      </div></details>
+      <div id="ferr" class="ebox" style="display:none" role="alert"></div>
     </div>
-
-    <!-- 3단계+ 입력 영역 (위치 지정 후 활성화) -->
-    <div id="rest-form" style="opacity:0.4;pointer-events:none;transition:opacity 0.3s">
-    <div class="fblock">
-      <label class="fl">점검 활동 *</label>
-      <select id="factivity" onchange="onActivityChange()" style="width:100%;padding:8px 10px;border:0.5px solid #ccc;border-radius:7px;font-size:14px;font-family:inherit;background:#fff;color:#1a1a18;outline:none;">
-        <option value="">-- 선택해주세요 --</option>
-      </select>
-    </div>
-    <div class="fblock" id="activity-etc-block" style="display:none">
-      <label class="fl">기타 활동 내용</label>
-      <input type="text" id="factivity-etc" placeholder="활동 내용을 입력해주세요">
-    </div>
-    <div class="fblock">
-      <label class="fl">차량번호 *</label>
-      <div style="display:flex;gap:6px;align-items:center">
-        <input type="text" id="fp" class="plate-input" placeholder="예: 123가4567" list="plate-list" autocomplete="off" maxlength="12" oninput="normalizePlate(this)" style="flex:1">
-        <button type="button" onclick="openCarFind()" style="padding:8px 12px;border-radius:7px;border:0.5px solid #185FA5;background:#E6F1FB;color:#185FA5;font-size:12px;font-weight:500;cursor:pointer;font-family:inherit;white-space:nowrap;flex-shrink:0">🔍 차량 조회</button>
-      </div>
-      <datalist id="plate-list"></datalist>
-      <div id="plate-ocr-hint" style="display:none;font-size:12.5px;margin-top:6px;padding:8px 11px;border-radius:7px;font-weight:600"></div>
-      <div style="font-size:11px;color:#aaa;margin-top:4px">조회 후 차량번호 더블클릭 → 자동 입력 · 신규 차량은 직접 입력 (띄어쓰기 없이)</div>
-    </div>
-    <div class="fblock">
-      <label class="fl">위반조직</label>
-      <input type="text" id="forg" placeholder="조직명 입력 또는 선택" list="org-list" autocomplete="off">
-      <datalist id="org-list"></datalist>
-    </div>
-    <div class="fblock">
-      <label class="fl">위반자</label>
-      <input type="text" id="fr" placeholder="이름" list="reporter-list" autocomplete="off">
-      <datalist id="reporter-list"></datalist>
-    </div>
-    <div class="fblock">
-      <label class="fl" style="font-size:12px;color:#666;">위반일시 <span style="font-weight:400;color:#aaa">(수정이 필요한 경우 선택해주세요.)</span></label>
-      <input type="datetime-local" id="fdt" style="width:100%;padding:8px 10px;border:0.5px solid #ccc;border-radius:7px;font-size:14px;font-family:inherit;background:#fff;color:#1a1a18;outline:none;">
-    </div>
-    <div class="frow">
-      <div class="f2">
-        <label class="fl">위반장소 <span style="font-weight:400;color:var(--muted);font-size:10px">· 위치 지정 시 자동</span></label>
-        <input type="text" id="fz" placeholder="장소 입력 또는 선택" list="zone-list" autocomplete="off">
-        <datalist id="zone-list"></datalist>
-      </div>
-      <div><label class="fl">심각도</label><div class="sevrow" id="sevrow"></div></div>
-    </div>
-    <div class="fblock">
-      <label class="fl">세부장소</label>
-      <input type="text" id="fdetail" placeholder="세부 위치를 입력해주세요 (예: 3번 게이트 앞)">
-    </div>
-    <div class="fblock">
-      <label class="fl">위반 유형 * (복수선택 가능)</label>
-      <div id="tgrid"></div>
-      <div class="rule-preview" id="rule-preview">
-        <div class="rule-preview-title">⚡ 해당 12대 수칙</div>
-        <div class="rule-preview-tags" id="rule-preview-tags"></div>
-      </div>
-    </div>
-    <div class="fblock"><label class="fl">비고</label><textarea id="fn" placeholder="상황 설명, 특이사항 등..."></textarea></div>
-    <div id="ferr" class="ebox" style="display:none"></div>
-    </div><!-- end rest-form -->
-    <button class="savebtn" id="savebtn" onclick="doSave()">위반 기록 저장</button>
+    <div class="q-save"><div id="q-ready" class="q-muted" aria-live="polite">차량번호 · 위치 · 위반 유형 필요</div><button class="savebtn" id="savebtn" onclick="doSave()">저장하고 다음 점검</button></div>
   </div>
 
   <!-- HISTORY -->
@@ -866,6 +894,7 @@
     <div class="sgrid" id="sgrid"></div>
     <div id="severity-donut"></div>
     <div class="smb" id="r12card"></div>
+    <div class="smb" id="tf-stagecard"></div>
     <div class="smb" id="offcard"></div>
     <div class="smb" id="orgmajorcard"></div>
     <div class="smb" id="orgdeptcard"></div>
@@ -1085,19 +1114,19 @@
 <!-- 하단 탭바 -->
 <nav class="bottom-tab">
   <button class="btab active" id="btab-entry" onclick="switchTab('entry')">
-    <span class="btab-icon">✏️</span>
+    <span class="btab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 12h8m-4-4v8"/></svg></span>
     <span>위반입력</span>
   </button>
   <button class="btab" id="btab-history" onclick="switchTab('history')">
-    <span class="btab-icon">📋</span>
+    <span class="btab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></span>
     <span>이력조회</span>
   </button>
   <button class="btab" id="btab-stats" onclick="switchTab('stats')">
-    <span class="btab-icon">📊</span>
+    <span class="btab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8 16v-4m4 4V8m4 8v-6m4 6V5"/></svg></span>
     <span>통계</span>
   </button>
   <button class="btab" id="btab-admin" onclick="switchTab('admin')">
-    <span class="btab-icon">⚙️</span>
+    <span class="btab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v5c0 4 3 7 8 9 5-2 8-5 8-9V7z"/><circle cx="12" cy="11" r="2.5"/><path d="M12 14v3"/></svg></span>
     <span>관리</span>
   </button>
 </nav>
@@ -1129,6 +1158,11 @@ var VT = [
   {id:'unlicensed',     label:'무자격자',                   cat:'기타', rule:2},
   {id:'cargo_ride',     label:'적재함 탑승 위반',           cat:'기타', rule:7},
   {id:'no_contact',     label:'비상연락처 미기재',           cat:'기타', rule:null},
+  {id:'speeding_over',  label:'과속(+10km/h 초과)',         cat:'속도', rule:5},
+  {id:'right_pass',     label:'우측 추월',                  cat:'통행', rule:9},
+  {id:'helmet',         label:'자전거 헬멧 미착용',         cat:'자전거', rule:null},
+  {id:'bike_slope',     label:'자전거 경사로 탑승·한손운전', cat:'자전거', rule:null},
+  {id:'obstruct',       label:'단속 방해·폭언',             cat:'기타', rule:null},
   {id:'etc',            label:'기타',                       cat:'기타', rule:null},
 ];
 var R12 = {1:'난폭운전 금지',2:'무자격자 운전 금지',3:'휴대폰/이어폰 금지',4:'운전중 흡연 금지',5:'과속 금지',6:'주차 규정 준수',7:'적재함 탑승 금지',8:'적재물 고정',9:'중앙선 침범·추월 금지',10:'횡단보도 보행자 보호',11:'고장차량 안전 관리',12:'전조등 점등 의무'};
@@ -1152,8 +1186,8 @@ var ZONES_DEFAULT = [
 ].map(function(n){ return {name:n, lat:null, lng:null, radius:80}; });
 
 var ZONES = ZONES_DEFAULT.slice(); // config 시트에서 불러온 후 교체됨
-var CC = {주차:'#185FA5',속도:'#A32D2D',통행:'#D85A30',안전:'#3B6D11',기타:'#5F5E5A'};
-var CB = {주차:'#E6F1FB',속도:'#FCEBEB',통행:'#FAECE7',안전:'#EAF3DE',기타:'#F1EFE8'};
+var CC = {주차:'#185FA5',속도:'#A32D2D',통행:'#D85A30',안전:'#3B6D11',자전거:'#0F7B6C',기타:'#5F5E5A'};
+var CB = {주차:'#E6F1FB',속도:'#FCEBEB',통행:'#FAECE7',안전:'#EAF3DE',자전거:'#E1F5EE',기타:'#F1EFE8'};
 var SEV = {low:{l:'주의',c:'#BA7517',b:'#FAEEDA'},mid:{l:'경고',c:'#D85A30',b:'#FAECE7'},high:{l:'심각',c:'#A32D2D',b:'#FCEBEB'}};
 
 // 조직 카테고리 — 대분류 고정 5개 (데이터 호환성 주의)
@@ -1172,6 +1206,81 @@ var EDIT_WINDOW_MS = 24 * 60 * 60 * 1000; // 수정 가능 시간 (24h)
 var ADMIN_CONTACT = '안전기획부 (내선 ____)';
 
 var viols=[], selT=[], curSev='low', expId=null, delId=null, editId=null;
+
+/* ===== TF 벌점 누적제 (사내 교통안전 세칙 개정안 별첨8) ===== */
+var TF_PTS = {speeding:15, speeding_over:20, reckless:30, centerline:30, right_pass:30, signal:15, crosswalk:15,
+  phone:15, smoking:15, parking_bad:10, parking_double:10, parking_dis:10, parking_fire:10, oneway:10, unauth:10,
+  overload:10, cargo_ride:10, helmet:10, bike_slope:10, headlight:5, seatbelt:5, breakdown:5, no_contact:5, etc:0};
+var TF_IMM = {drunk:1, unlicensed:1, obstruct:1};   // 즉시 3단계
+var TF_STAGE = [
+  {n:'관심',  c:'#5F6670', b:'#EEF0F2', act:'기록 · 출입문 안내 (제재 없음)'},
+  {n:'1단계', c:'#9A6A00', b:'#FFF4D6', act:'경고 통보 · 안전교육'},
+  {n:'2단계', c:'#B54A00', b:'#FDE9DA', act:'사내 운전 1개월 정지 / 사외 출입제한 1개월'},
+  {n:'3단계', c:'#A32D2D', b:'#FCEBEB', act:'사내 운전 3개월 정지 / 출입제한 3개월 · 안전심의위원회'}
+];
+function tfEntryPts(types){ var p=0, imm=false; (types||[]).forEach(function(t){ if(TF_IMM[t]) imm=true; else p+=(TF_PTS[t]||0); }); return {p:p, imm:imm}; }
+function tfStage(p, imm){ if(imm||p>=60) return 3; if(p>=40) return 2; if(p>=20) return 1; return 0; }
+function tfOffender(plate){
+  plate=String(plate||'').replace(/\s/g,'').toUpperCase(); if(!plate) return null;
+  var lim=Date.now()-365*86400000, n=0, p=0, imm=false, last=null, list=[];
+  viols.forEach(function(v){
+    if(String(v.plate).replace(/\s/g,'').toUpperCase()!==plate) return;
+    if(new Date(v.timestamp).getTime()<lim) return;
+    var e=tfEntryPts(v.types); n++; p+=e.p; if(e.imm) imm=true; list.push(v);
+    if(!last||v.timestamp>last) last=v.timestamp;
+  });
+  if(!n) return null;
+  return {n:n, p:p, imm:imm, stage:tfStage(p,imm), last:last, list:list};
+}
+function tfBadge(st){ var s=TF_STAGE[st]; return '<span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;background:'+s.b+';color:'+s.c+';border:1px solid '+s.c+'44">'+s.n+'</span>'; }
+function tfPlate(){
+  var el=document.getElementById('tf-plate-status'); if(!el) return;
+  var plate=(document.getElementById('fp').value||'').trim();
+  if(plate.length<4){ el.style.display='none'; return; }
+  var o=tfOffender(plate);
+  el.style.display='block';
+  if(!o){ el.style.background='#EAF3DE'; el.style.color='#3B6D11'; el.innerHTML='최근 1년 위반 이력 없음'; tfPreview(); return; }
+  var s=TF_STAGE[o.stage];
+  el.style.background=s.b; el.style.color=s.c;
+  var recent=o.list.slice().sort(function(a,b){ return b.timestamp<a.timestamp?-1:1; }).slice(0,3).map(function(v){
+    var d=new Date(v.timestamp); return (d.getMonth()+1)+'/'+d.getDate()+' '+typeLabels(v.types); }).join(' · ');
+  el.innerHTML='<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b>누적 '+tfBadge(o.stage)+'</b>'
+    +'<span>최근 1년 '+o.n+'회 · '+(o.imm?'즉시 3단계 항목 포함':o.p+'점')+'</span></div>'
+    +'<div style="font-size:11.5px;margin-top:4px;opacity:.9">'+escHtml(s.act)+'</div>'
+    +'<div style="font-size:11px;margin-top:3px;opacity:.75">'+escHtml(recent)+'</div>';
+  tfPreview();
+}
+function tfPreview(){
+  var el=document.getElementById('tf-pts'); if(!el) return;
+  if(!selT.length){ el.style.display='none'; return; }
+  var e=tfEntryPts(selT), o=tfOffender(document.getElementById('fp').value);
+  var tot=(o?o.p:0)+e.p, st=tfStage(tot, e.imm||(o&&o.imm)), s=TF_STAGE[st];
+  el.style.display='block';
+  el.innerHTML='<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'
+    +'<span style="font-weight:700">이번 벌점 '+(e.imm?'<span style="color:#A32D2D">즉시 3단계</span>':e.p+'점')+'</span>'
+    +'<span style="color:#8e8e93">→ 저장 후</span>'+tfBadge(st)
+    +'<span style="font-size:11.5px;color:'+s.c+'">'+escHtml(s.act)+'</span></div>';
+}
+function renderTFStageCard(){
+  var el=document.getElementById('tf-stagecard'); if(!el) return;
+  var plates={}; viols.forEach(function(v){ plates[String(v.plate).replace(/\s/g,'').toUpperCase()]=1; });
+  var rows=Object.keys(plates).map(function(p){ var o=tfOffender(p); return o?{plate:p,o:o}:null; }).filter(Boolean)
+    .sort(function(a,b){ return b.o.stage-a.o.stage || b.o.p-a.o.p; });
+  var cnt=[0,0,0,0]; rows.forEach(function(r){ cnt[r.o.stage]++; });
+  var rep=rows.filter(function(r){ return r.o.n>=2; }).length;
+  el.innerHTML='<div class="card"><div class="card-header"><div class="card-header-title">TF 벌점 누적 현황 (최근 1년)</div>'
+    +'<div class="card-header-sub">반복 위반율 '+(rows.length?Math.round(rep/rows.length*100):0)+'% · 2단계 이상은 출입문 차단 대상</div></div>'
+    +'<div style="padding:12px 16px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px">'
+    +TF_STAGE.map(function(s,i){ return '<div style="background:'+s.b+';border-radius:8px;padding:8px;text-align:center"><div style="font-size:11px;color:'+s.c+';font-weight:700">'+s.n+'</div><div style="font-size:20px;font-weight:700;color:'+s.c+'">'+cnt[i]+'</div></div>'; }).join('')
+    +'</div><div style="padding:0 16px 12px">'
+    +(!rows.length?'<div class="empty" style="padding:1rem">데이터 없음</div>':rows.slice(0,12).map(function(r){
+        return '<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:0.5px solid #eee;font-size:13px">'
+          +'<span style="font-family:monospace;font-weight:700;flex:1">'+escHtml(r.plate)+'</span>'
+          +'<span style="color:#888">'+r.o.n+'회</span><span style="min-width:44px;text-align:right">'+(r.o.imm?'즉시':r.o.p+'점')+'</span>'+tfBadge(r.o.stage)+'</div>';
+      }).join(''))
+    +'</div></div>';
+}
+
 
 function normalizeRow(r){
   var sevMap = {'주의':'low','경고':'mid','심각':'high'};
@@ -1328,9 +1437,9 @@ async function sd(entry){
       lng:entry.lng||''
     });
     var res = await jsonpCall(params);
-    if(res && res.ok) showToast('저장 완료','ok');
-    else showToast('저장 실패: 응답 오류','err');
-  }catch(e){ showToast('저장 실패: '+e.message,'err'); }
+    if(res && res.ok){ showToast('저장 완료','ok'); return true; }
+    showToast('저장 결과 미확인 · 입력 유지','err'); return false;
+  }catch(e){ showToast('저장 결과 미확인: '+e.message,'err'); return false; }
 }
 function renameInDB(field, oldVal, newVal){
   // 로컬 viols 업데이트
@@ -1416,50 +1525,35 @@ function photoDrop(e){
   var files = Array.from(e.dataTransfer.files).filter(function(f){ return f.type.startsWith('image/'); });
   files.forEach(function(f){ addPhoto(f); });
 }
-function addPhoto(file){
-  if(entryPhotos.length >= 2){ showToast('사진은 최대 2장까지 등록할 수 있어요.','warn'); return; }
-
-  // EXIF에서 GPS 추출 시도 (위치 미지정 시에만)
-  if(!_entryLat){
-    extractGPSFromExif(file).then(function(gps){
-      if(gps){
-        var matched = findZoneByLatLng(gps.lat, gps.lng);
-        setEntryLocation(gps.lat, gps.lng, matched?matched.name:'', true);
-        showToast('📷 사진 EXIF에서 위치 자동 추출됨'+(matched?' · '+matched.name:''),'ok');
-      } else if(!_entryLat){
-        // 사진에 위치 정보 없음 → 2단계에서 직접 지정 유도
-        showToast('ℹ️ 사진에 위치 정보가 없어요 · 2단계에서 직접 지정해주세요','warn');
-        var hint = document.getElementById('loc-card');
-        if(hint){ hint.style.borderLeftColor = '#BA7517'; setTimeout(function(){ if(!_entryLat) hint.style.borderLeftColor = '#E24B4A'; }, 2500); }
-      }
+function addPhoto(file, camera){
+  if(!file || !file.type.startsWith('image/')) return;
+  if(qSaving || entryPhotos.length+qPhotoPending>=2){ showToast('사진은 최대 2장까지 등록할 수 있어요.','warn'); return; }
+  var generation=qGeneration, first=entryPhotos.length+qPhotoPending===0, locRequest=qLocRequest;
+  qPhotoPending++; qReady();
+  if(first){
+    qMetaPending++; qExifDate(file).then(function(dt){ if(generation!==qGeneration) return; qMetaPending=Math.max(0,qMetaPending-1); if(!qManualTime && dt){ document.getElementById('fdt').value=dt; qManualTime=true; qTimeLabel='사진 EXIF 촬영 시각'; qTimeUI(); } qReady(); });
+    if(!_entryLat) extractGPSFromExif(file).then(function(gps){
+      if(generation!==qGeneration || locRequest!==qLocRequest || _entryLat) return;
+      if(gps){ var matched=findZoneByLatLng(gps.lat,gps.lng); setEntryLocation(gps.lat,gps.lng,matched?matched.name:'',true); }
+      else if(camera) startLocAuto();
+      else { document.getElementById('q-loc-note').textContent='사진 GPS 없음 · 실제 위반 위치를 지정하세요.'; }
     });
   }
-
-  var reader = new FileReader();
-  reader.onload = function(ev){
-    var canvas = document.createElement('canvas');
-    var img = new Image();
-    img.onload = function(){
-      var MAX = 1200;
-      var w = img.width, h = img.height;
-      if(w > MAX || h > MAX){
-        if(w > h){ h = Math.round(h*MAX/w); w = MAX; }
-        else { w = Math.round(w*MAX/h); h = MAX; }
-      }
-      canvas.width = w; canvas.height = h;
-      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-      var b64 = canvas.toDataURL('image/jpeg', 0.75);
-      entryPhotos.push(b64);
-      renderPhotoPreview();
-
-      // OCR 차량번호 자동 인식 (Claude Vision via Apps Script)
-      tryOcrPlate(b64);
-    };
-    img.src = ev.target.result;
-  };
-  reader.readAsDataURL(file);
+  var reader=new FileReader();
+  function fail(){ if(generation!==qGeneration) return; qPhotoPending=Math.max(0,qPhotoPending-1); qReady(); showToast('사진을 읽지 못했습니다. 다른 사진을 선택해주세요.','err'); }
+  reader.onerror=fail;
+  reader.onload=function(ev){
+    var img=new Image(); img.onerror=fail;
+    img.onload=function(){
+      if(generation!==qGeneration) return;
+      try{var canvas=document.createElement('canvas'), scale=Math.min(1,1200/Math.max(img.width,img.height)); canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height); var b64=canvas.toDataURL('image/jpeg',0.75); entryPhotos.push(b64); }
+      catch(e){fail();return;}
+      qPhotoPending=Math.max(0,qPhotoPending-1); renderPhotoPreview(); tryOcrPlate(b64); qReady();
+    }; img.src=ev.target.result;
+  }; reader.readAsDataURL(file);
 }
 function removePhoto(idx){
+  if(qPhotoPending||qMetaPending||_ocrInProgress||qSaving||qUncertain){showToast('사진 처리 완료 후 삭제해주세요.','warn');return;}
   entryPhotos.splice(idx, 1);
   renderPhotoPreview();
   if(!entryPhotos.length){ showOcrStatus('hide'); setPlateHint('hide'); } // 사진 모두 제거 시 인식 배너도 정리
@@ -1796,27 +1890,14 @@ function searchCar(){
 
 
 function selectPlate(plate, org, reporter){
-  plate = plate.replace(/\s/g,'').toUpperCase();
-  document.getElementById('fp').value = plate;
-  if(org){
-    var forg = document.getElementById('forg');
-    if(forg && !forg.value) forg.value = org;
-    else if(forg) forg.value = org;
-  }
-  if(reporter){
-    var fr = document.getElementById('fr');
-    if(fr) fr.value = reporter;
-  }
-  closeCarFind();
-  var msg = plate;
-  if(org) msg += ' · '+org;
-  if(reporter) msg += ' · '+reporter;
-  showToast(msg+' 자동 입력됐어요.','ok');
+  document.getElementById('fp').value = plate.replace(/\s/g,'').toUpperCase();
+  closeCarFind(); qPlateChanged();
+  showToast('차량번호 입력 완료 · 소속은 이력 후보를 확인하세요.','ok');
 }
 
 function useNewPlate(){
   var q = document.getElementById('carfind-input').value.replace(/\s/g,'').toUpperCase();
-  if(q) document.getElementById('fp').value = q;
+  if(q) document.getElementById('fp').value = q; qPlateChanged();
   closeCarFind();
   document.getElementById('fp').focus();
 }
@@ -1908,9 +1989,7 @@ function setEntryLocation(lat, lng, zoneName, isAuto){
   _entryAuto = !!isAuto;
 
   // 위반장소 자동 입력
-  if(zoneName){
-    document.getElementById('fz').value = zoneName;
-  }
+  document.getElementById('fz').value = zoneName || '';
 
   // 위치 카드 UI 갱신
   var badge = document.getElementById('loc-status-badge');
@@ -1936,6 +2015,7 @@ function setEntryLocation(lat, lng, zoneName, isAuto){
     rest.style.opacity = '1';
     rest.style.pointerEvents = 'auto';
   }
+  qLocationUI(); qReady();
 }
 
 function resetEntryLocation(){
@@ -1949,16 +2029,19 @@ function resetEntryLocation(){
   if(info) info.style.display='none';
   if(card) card.style.borderLeftColor = '#E24B4A';
   var rest = document.getElementById('rest-form');
-  if(rest){ rest.style.opacity='0.4'; rest.style.pointerEvents='none'; }
+  if(rest){ rest.style.opacity='1'; rest.style.pointerEvents='auto'; }
+  qLocationUI(); qReady();
 }
 
 // 현재 위치 자동 감지
 function startLocAuto(){
+  var request=++qLocRequest, generation=qGeneration;
   if(!navigator.geolocation){ showToast('이 기기는 GPS를 지원하지 않아요.','err'); return; }
   var badge = document.getElementById('loc-status-badge');
   badge.textContent='⏳ 감지 중'; badge.style.background='#FAEEDA'; badge.style.color='#BA7517';
 
   navigator.geolocation.getCurrentPosition(function(pos){
+    if(generation!==qGeneration || request!==qLocRequest) return;
     var lat = pos.coords.latitude;
     var lng = pos.coords.longitude;
     var matched = findZoneByLatLng(lat, lng);
@@ -1969,7 +2052,8 @@ function startLocAuto(){
       showToast('등록 구역 외 위치 · 위반장소 직접 선택해주세요.','warn');
     }
   }, function(err){
-    resetEntryLocation();
+    if(generation!==qGeneration || request!==qLocRequest) return;
+    if(!_entryLat) resetEntryLocation(); else qLocationUI();
     var msg = err.code===1?'위치 권한을 허용해주세요.':err.code===2?'위치를 가져올 수 없어요.':'시간 초과됐어요.';
     showToast('GPS 오류: '+msg,'err');
   }, {enableHighAccuracy:true, timeout:12000, maximumAge:0});
@@ -1977,6 +2061,7 @@ function startLocAuto(){
 
 // 지도에서 직접 선택
 function startLocMap(){
+  ++qLocRequest;
   _mapZoneIdx = -3; // 위반 입력 위치 지정 모드
   document.getElementById('map-modal-title').textContent = '위반 위치 선택';
   document.getElementById('map-modal-hint').textContent = '지도를 탭하여 위반 발생 지점을 지정하세요';
@@ -2147,32 +2232,22 @@ function renderQuickPresets(){
 
 // ── 다크모드 테마 전환 ──
 function applyTheme(theme){
-  if(theme==='dark'){
-    document.documentElement.setAttribute('data-theme','dark');
-    var btn=document.getElementById('theme-toggle'); if(btn) btn.textContent='☀️';
-    var meta=document.querySelector('meta[name="theme-color"]'); if(meta) meta.setAttribute('content','#0B0E14');
-  } else {
-    document.documentElement.removeAttribute('data-theme');
-    var btn=document.getElementById('theme-toggle'); if(btn) btn.textContent='🌙';
-    var meta=document.querySelector('meta[name="theme-color"]'); if(meta) meta.setAttribute('content','#EBEEF3');
-  }
-  _currentTheme = theme;
+  theme=theme==='light'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',theme);
+  var btn=document.getElementById('theme-toggle');
+  if(btn){btn.textContent=theme==='dark'?'DAY':'HUD';btn.title=theme==='dark'?'밝은 화면으로 전환':'사이버펑크 화면으로 전환';btn.setAttribute('aria-label',btn.title);}
+  var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',theme==='dark'?'#080e16':'#eaf0f4');
+  _currentTheme=theme;
 }
-var _currentTheme = 'light';
+var _currentTheme='dark';
 function toggleTheme(){
-  applyTheme(_currentTheme==='dark' ? 'light' : 'dark');
-  // config 시트에 저장 (선택)
-  try{ jsonpCall(buildParams({action:'saveConfig', key:'theme', values:_currentTheme})); }catch(e){}
+  applyTheme(_currentTheme==='dark'?'light':'dark');
+  try{localStorage.setItem('traffic_cyber_theme_v3',_currentTheme);}catch(e){}
 }
 function initTheme(cfg){
-  // config에 저장된 테마 우선, 없으면 시스템 설정 따름
-  var saved = (cfg && cfg.theme) ? cfg.theme : null;
-  if(saved){ applyTheme(saved); return; }
-  if(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches){
-    applyTheme('dark');
-  } else {
-    applyTheme('light');
-  }
+  // This visual edition defaults to HUD; theme preference is local to this device.
+  var saved=null;try{saved=localStorage.getItem('traffic_cyber_theme_v3');}catch(e){}
+  applyTheme(saved==='light'?'light':'dark');
 }
 
 function init(){
@@ -2196,7 +2271,7 @@ function init(){
 }
 
 function updHdr(){
-  document.getElementById('hsub').textContent='교통안전 모니터링 · 총 '+viols.length+'건 기록됨';
+  document.getElementById('hsub').textContent='교통안전 모니터링 · TF 벌점제 · 총 '+viols.length+'건';
   var badge = document.getElementById('header-badge');
   if(badge){
     var hs = viols.filter(function(v){ return v.severity==='high'; }).length;
@@ -2222,7 +2297,8 @@ function buildActivityList(){
   if(!sel) return;
   var cur=sel.value;
   sel.innerHTML='<option value="">-- 선택해주세요 --</option>'
-    +ACTIVITIES.map(function(a){ return '<option value="'+a+'"'+(a===cur?' selected':'')+'>'+a+'</option>'; }).join('');
+    +ACTIVITIES.map(function(a){ return '<option value="'+escHtml(a)+'"'+(a===cur?' selected':'')+'>'+escHtml(a)+'</option>'; }).join('');
+  qSessionRemember();
 }
 function onActivityChange(){
   var v=document.getElementById('factivity').value;
@@ -2965,43 +3041,24 @@ function updateRulePreview(){
 }
 
 async function doSave(){
-  // GPS 위치 필수 검증
-  if(!_entryLat || !_entryLng){
-    showToast('⚠ 먼저 1단계에서 위치를 지정해주세요.','err');
-    document.getElementById('loc-card').scrollIntoView({behavior:'smooth',block:'center'});
-    return;
-  }
-  var plate=document.getElementById('fp').value.replace(/\s/g,'').toUpperCase();
-  var rep=document.getElementById('fr').value.trim();
-  var activitySel=document.getElementById('factivity').value;
-  var activityEtc=document.getElementById('factivity-etc').value.trim();
-  var activity = activitySel==='기타' ? ('기타: '+activityEtc) : activitySel;
-  var zone=document.getElementById('fz').value;
-  var detail=document.getElementById('fdetail').value.trim();
-  var org=document.getElementById('forg').value.trim();
-  var note=document.getElementById('fn').value.trim();
+  if(qSaving) return;
   var eb=document.getElementById('ferr');
-  if(!plate){ eb.textContent='차량번호를 입력해주세요.'; eb.style.display='block'; return; }
-  if(!selT.length){ eb.textContent='위반 유형을 하나 이상 선택해주세요.'; eb.style.display='block'; return; }
-  eb.style.display='none';
-    var dtVal = document.getElementById('fdt').value;
-  var ts = dtVal ? new Date(dtVal).toISOString() : new Date().toISOString();
-  var entry={id:Date.now().toString(),plate:plate,activity:activity,types:selT.slice(),zone:zone,detail:detail,org:org,severity:curSev,note:note,reporter:rep,timestamp:ts,photos:entryPhotos.slice(),lat:_entryLat,lng:_entryLng};
-  viols.unshift(entry);
-  markMine(entry.id); // 본인 기기 입력 기록 (수정 권한)
-  updHdr();
-  var btn2=document.getElementById('savebtn');
-  btn2.textContent='저장 중...'; btn2.disabled=true;
-  await sd(entry);
-  btn2.disabled=false;
-  document.getElementById('factivity').value=''; document.getElementById('factivity-etc').value=''; document.getElementById('activity-etc-block').style.display='none'; document.getElementById('fp').value=''; document.getElementById('fr').value=''; document.getElementById('fn').value=''; document.getElementById('fdetail').value=''; document.getElementById('forg').value=''; document.getElementById('fz').value=''; entryPhotos=[]; renderPhotoPreview(); showOcrStatus('hide'); setPlateHint('hide'); setDefaultDT(); buildOrgList(); updateRulePreview(); resetEntryLocation(); updateRulePreview();
-  selT=[]; curSev='low'; buildTG(); buildSev();
-  var btn=document.getElementById('savebtn');
-  btn.textContent='✓ 저장 완료'; btn.classList.add('ok');
-  setTimeout(function(){ btn.textContent='위반 기록 저장'; btn.classList.remove('ok'); },2500);
-  renderHist(); renderStats();
-  // 저장 후 문자 알림 모달 표시
-  showNotifyModal(entry);
+  function error(msg, id){ eb.textContent=msg;eb.style.display='block'; if(id){ var el=document.getElementById(id);el.scrollIntoView({behavior:'smooth',block:'center'});if(id==='fp')el.focus(); } }
+  if(qPhotoPending || qMetaPending || _ocrInProgress){error('사진 또는 번호판 인식 중입니다. 완료 후 저장해주세요.');return;}
+  var plate=document.getElementById('fp').value.replace(/\s/g,'').toUpperCase();
+  if(!plate){error('차량번호를 확인해주세요.','fp');return;}
+  if(!_entryLat || !_entryLng){ qLocationUI(true);error('실제 위반 위치를 지정해주세요.','loc-card');return;}
+  if(!selT.length){error('위반 유형을 하나 이상 선택해주세요.','q-favs');return;}
+  if(qUncertain){error('이전 저장 결과가 미확인 상태입니다. 이력 대조 후 재시도해주세요.');return;}
+  if(!qManualTime) setDefaultDT();
+  var dtVal=document.getElementById('fdt').value, date=dtVal?new Date(dtVal):new Date();
+  if(isNaN(date.getTime())){document.getElementById('q-details').open=true;error('위반일시를 확인해주세요.','fdt');return;}
+  var activitySel=document.getElementById('factivity').value, activityEtc=document.getElementById('factivity-etc').value.trim();
+  var entry={id:Date.now().toString(),plate:plate,activity:activitySel==='기타'?'기타: '+activityEtc:activitySel,types:selT.slice(),zone:document.getElementById('fz').value,detail:document.getElementById('fdetail').value.trim(),org:document.getElementById('forg').value.trim(),severity:curSev,note:document.getElementById('fn').value.trim(),reporter:document.getElementById('fr').value.trim(),timestamp:date.toISOString(),photos:entryPhotos.slice(),lat:_entryLat,lng:_entryLng};
+  eb.style.display='none'; qSaving=true; qReady();
+  var success=await sd(entry); qSaving=false;
+  if(!success){ qUncertain=entry; qReady(); qSaveRecovery(); return; }
+  qCommit(entry);
 }
 
 function buildNotifyText(entry){
@@ -3339,7 +3396,8 @@ function setPlateHint(state, text){
 
 function tryOcrPlate(b64){
   if(_ocrInProgress) return; // 중복 호출 방지
-  _ocrInProgress = true;
+  var generation=qGeneration;
+  _ocrInProgress = true; qReady();
   showOcrStatus('loading');
   setPlateHint('loading', '🔍 사진에서 번호판 읽는 중…');
 
@@ -3352,7 +3410,8 @@ function tryOcrPlate(b64){
     })
     .then(function(r){ return r.json(); })
     .then(function(res){
-      _ocrInProgress = false;
+      if(generation!==qGeneration) return;
+      _ocrInProgress = false; qReady();
       var pbErr = document.getElementById('photo-status-badge');
       if(!res || !res.ok){
         var emsg;
@@ -3383,7 +3442,7 @@ function tryOcrPlate(b64){
         // 차량 조회 자동완성 트리거 (있으면)
         if(typeof buildOrgList === 'function') buildOrgList();
         var validMark = res.valid ? '' : ' <span style="color:#BA7517">(형식 확인 필요)</span>';
-        var locHint = _entryLat ? '' : ' <span style="color:#8e8e93">· 위치 지정하면 3단계에서 확인 가능</span>';
+        var locHint = ''; qPlateChanged();
         showOcrStatus('success', '✅ 번호판 인식 성공 · <b>'+res.plate+'</b> 차량번호에 자동 입력됨'+validMark+locHint);
         setPlateHint('ok', '✅ 사진에서 읽음: <b>'+res.plate+'</b> — 맞는지 확인하세요');
         if(pbadge){ pbadge.textContent='✓ '+res.plate; pbadge.style.background='#EAF3DE'; pbadge.style.color='#3B6D11'; }
@@ -3405,7 +3464,8 @@ function tryOcrPlate(b64){
       }
     })
     .catch(function(err){
-      _ocrInProgress = false;
+      if(generation!==qGeneration) return;
+      _ocrInProgress = false; qReady();
       showOcrStatus('error', '🔌 번호판 자동인식 서버 연결 실패 · Apps Script 배포 상태(새 버전 배포) 확인 필요 <span style="color:#aaa;font-size:11px">['+(err&&err.message?String(err.message).substring(0,60):'network')+']</span>');
       setPlateHint('manual', '✏️ 자동인식 연결 실패 — 직접 입력해주세요');
       var pbC = document.getElementById('photo-status-badge');
@@ -3419,6 +3479,7 @@ function applyOcrPlate(plate){
   plateInput.value = plate;
   if(typeof normalizePlate === 'function') normalizePlate(plateInput);
   if(typeof buildOrgList === 'function') buildOrgList();
+  qPlateChanged();
   showOcrStatus('success', '✅ 적용됨: <b>'+plate+'</b>');
   setPlateHint('ok', '✅ 적용됨: <b>'+plate+'</b> — 맞는지 확인하세요');
   setTimeout(function(){ showOcrStatus('hide'); }, 2500);
@@ -4845,7 +4906,53 @@ function showToast(msg,type){
   t.style.display='block';
   setTimeout(function(){ t.style.display='none'; },3000);
 }
-init();
+
+/* ===== TF 확장: 기존 함수 감싸기 ===== */
+(function(){
+  var _sp=selectPlate; selectPlate=function(){ _sp.apply(this,arguments); tfPlate(); };
+  var _np=useNewPlate; useNewPlate=function(){ _np.apply(this,arguments); tfPlate(); };
+  if(typeof applyOcrPlate==='function'){ var _ao=applyOcrPlate; applyOcrPlate=function(){ _ao.apply(this,arguments); tfPlate(); }; }
+  var _rp=updateRulePreview; updateRulePreview=function(){ _rp.apply(this,arguments); tfPreview(); };
+  var _rs=renderStats; renderStats=function(){ _rs.apply(this,arguments); renderTFStageCard(); };
+  var _ds=doSave; doSave=async function(){ await _ds.apply(this,arguments); tfPlate(); tfPreview(); };
+  var _bn=buildNotifyText; buildNotifyText=function(entry){
+    var t=_bn.apply(this,arguments), o=tfOffender(entry.plate), e=tfEntryPts(entry.types);
+    var add=[];
+    add.push('· 벌점 : '+(e.imm?'즉시 3단계 항목':e.p+'점'));
+    if(o) add.push('· 누적 : 최근 1년 '+o.n+'회 / '+(o.imm?'즉시 항목 포함':o.p+'점')+' → '+TF_STAGE[o.stage].n+' ('+TF_STAGE[o.stage].act+')');
+    t=t.replace(/\n· 조치 : $/, '\n'+add.join('\n')+'\n· 조치 : ');
+    return t+'\n※ 본 통보는 안전부문(회사) 명의로 발송됩니다. 이의신청은 통보일부터 7일 이내 안전심의위원회로 하시기 바랍니다.';
+  };
+  document.addEventListener('DOMContentLoaded',function(){
+    var fp=document.getElementById('fp'); if(fp) fp.addEventListener('input',function(){ clearTimeout(fp._t); fp._t=setTimeout(tfPlate,250); });
+  });
+})();
+
+/* QUICK ENTRY helpers — no backend schema changes */
+var qGeneration=0,qLocRequest=0,qPhotoPending=0,qMetaPending=0,qSaving=false,qUncertain=null,qLast=null,qCount=0,qManualTime=false,qTimeLabel='등록 시각 자동',qKnownPlate='',qFavIds=[];
+function qSessionRemember(){ var a=document.getElementById('factivity'), e=document.getElementById('factivity-etc'); if(!a)return; document.getElementById('q-activity-label').textContent=a.value==='기타'?(e.value?'기타: '+e.value:'기타'):a.value||'미설정'; }
+function qEndSession(){if(qSaving||qUncertain)return; if(!confirm('이번 점검 활동 및 건수를 초기화할까요? 작성 중인 위반 내용은 유지됩니다.'))return;document.getElementById('factivity').value='';onActivityChange();qCount=0;qSessionRemember();document.getElementById('q-count').textContent='이번 점검 0건';document.getElementById('q-session').open=false;}
+function qCameraSelect(e){Array.from(e.target.files).forEach(function(f){addPhoto(f,true);});e.target.value='';}
+function qToggleLoc(){var el=document.getElementById('q-loc-actions');el.hidden=!el.hidden;document.getElementById('q-loc-note').hidden=el.hidden;}
+function qLocationUI(force){var ok=!!(_entryLat&&_entryLng), z=document.getElementById('fz').value;document.getElementById('q-loc-title').textContent=ok?(z||'구역 미매핑 · GPS 확보'):'위치 미지정';document.getElementById('q-loc-actions').hidden=ok&&!force;document.getElementById('q-loc-note').hidden=ok&&!force;document.getElementById('q-loc-note').textContent=ok?'위반 위치가 다르면 수정하세요.':'촬영 시 GPS 자동 수집 · 기존 사진은 촬영 위치 우선';}
+function qTimeUI(){document.getElementById('q-time-source').textContent=qTimeLabel;qDetailsUI();}
+function qTimeManual(){qManualTime=true;qTimeLabel='직접 지정';qTimeUI();}
+function qExifDate(file){return new Promise(function(resolve){var r=new FileReader();r.onerror=function(){resolve(null);};r.onload=function(){try{var v=new DataView(r.result);if(v.getUint16(0)!==0xffd8)return resolve(null);var p=2;while(p+4<v.byteLength){var marker=v.getUint16(p);if(marker===0xffda||marker===0xffd9)break;var len=v.getUint16(p+2);if(len<2)break;if(marker===0xffe1&&v.getUint32(p+4)===0x45786966){var b=p+10, le=v.getUint16(b)===0x4949;function find(off,tag){var n=v.getUint16(b+off,le);for(var i=0;i<n;i++){var e=b+off+2+12*i;if(v.getUint16(e,le)===tag)return e;}return null;}var i0=v.getUint32(b+4,le), ptr=find(i0,0x8769);if(ptr===null)return resolve(null);var tag=find(v.getUint32(ptr+8,le),0x9003);if(tag===null)return resolve(null);var at=b+v.getUint32(tag+8,le),str='';for(var j=0;j<19;j++)str+=String.fromCharCode(v.getUint8(at+j));var m=str.match(/^(\d{4}):(\d{2}):(\d{2}) (\d{2}):(\d{2}):\d{2}$/);return resolve(m?m[1]+'-'+m[2]+'-'+m[3]+'T'+m[4]+':'+m[5]:null);}p+=2+len;}resolve(null);}catch(e){resolve(null);}};r.readAsArrayBuffer(file.slice(0,256000));});}
+function qPlateChanged(){var p=document.getElementById('fp').value.trim().toUpperCase();if(qKnownPlate!==p){if(qKnownPlate){document.getElementById('forg').value='';document.getElementById('fr').value='';}qKnownPlate=p;} qOrgCandidate();tfPlate();tfPreview();qReady();}
+function qOrgCandidate(){var box=document.getElementById('q-org-suggest'), p=document.getElementById('fp').value.trim().toUpperCase();box.replaceChildren();var matches=viols.filter(function(v){return String(v.plate||'').replace(/\s/g,'').toUpperCase()===p&&v.org;}).sort(function(a,b){return new Date(b.timestamp)-new Date(a.timestamp);});var org=matches.length?matches[0].org:'';if(!org||!p){box.hidden=true;return;}box.hidden=false;var t=document.createElement('span');t.textContent='최근 이력 소속: '+org;var btn=document.createElement('button');btn.className='q-link';btn.textContent=document.getElementById('forg').value===org?'적용됨':'적용';btn.onclick=function(){document.getElementById('forg').value=org;qOrgCandidate();qDetailsUI();};box.append(t,btn);}
+function qDetailsUI(){var org=document.getElementById('forg').value, rep=document.getElementById('fr').value;document.getElementById('q-details-label').textContent=[org,rep,SEV[curSev].l,qTimeLabel].filter(Boolean).join(' · ');}
+function qFavBuild(){var counts={};try{counts=JSON.parse(localStorage.getItem('traffic_quick_type_counts_v1')||'{}')||{};}catch(e){} var defaults=['parking_bad','parking_double','speeding','seatbelt','helmet','phone'];qFavIds=VT.map(function(v){return v.id;}).sort(function(a,b){return (Number(counts[b])||0)-(Number(counts[a])||0)||(defaults.indexOf(a)<0?999:defaults.indexOf(a))-(defaults.indexOf(b)<0?999:defaults.indexOf(b));}).slice(0,6);qFavRender();}
+function qFavRender(){var box=document.getElementById('q-favs');box.replaceChildren();qFavIds.forEach(function(id){var v=VT.find(function(x){return x.id===id;});if(!v)return;var b=document.createElement('button');b.type='button';b.className='q-fav'+(selT.includes(id)?' on':'');b.setAttribute('aria-pressed',selT.includes(id));var t=document.createElement('span');t.textContent=(selT.includes(id)?'✓ ':'')+v.label;var pts=document.createElement('small');pts.textContent=TF_IMM[id]?'즉시 3단계':(TF_PTS[id]||0)+'점';b.append(t,pts);b.onclick=function(){togT(id);};box.appendChild(b);});document.getElementById('q-selected-count').textContent=selT.length?selT.length+'개 선택':'복수 선택';}
+function qRecordTypes(ids){try{var c=JSON.parse(localStorage.getItem('traffic_quick_type_counts_v1')||'{}')||{};ids.forEach(function(id){c[id]=(Number(c[id])||0)+1;});localStorage.setItem('traffic_quick_type_counts_v1',JSON.stringify(c));}catch(e){}}
+function qReady(){var btn=document.getElementById('savebtn'), rest=document.getElementById('rest-form');if(!btn)return;var missing=[];if(!document.getElementById('fp').value.trim())missing.push('차량번호');if(!_entryLat||!_entryLng)missing.push('위치');if(!selT.length)missing.push('위반 유형');var busy=qPhotoPending||qMetaPending||_ocrInProgress;btn.disabled=!!(qSaving||busy||qUncertain);btn.textContent=qSaving?'저장 중…':qUncertain?'저장 결과 확인 필요':busy?'사진 인식 중…':'저장하고 다음 점검';rest.setAttribute('aria-busy',qSaving?'true':'false');rest.classList.toggle('q-uncertain',!!qUncertain);rest.querySelectorAll(':scope > .q-panel').forEach(function(el){el.inert=!!(qSaving||qUncertain);});var r=document.getElementById('q-ready');r.textContent=qSaving?'서버 응답 확인 중':qUncertain?'저장 중복 방지를 위해 이력 확인 필요':busy?'사진 처리 중 · 유형 선택은 가능':missing.length?missing.join(' · ')+' 필요':'저장 준비 완료 · '+(function(){var e=tfEntryPts(selT),o=tfOffender(document.getElementById('fp').value),st=tfStage(e.p+(o?o.p:0),e.imm||(o&&o.imm));return (e.imm?'즉시 3단계':e.p+'점')+' · '+TF_STAGE[st].n;})()+' · 번호판 확인';}
+function qNotify(){if(qLast)showNotifyModal(qLast);}
+function qCommit(entry){if(!viols.some(function(v){return v.id===entry.id;}))viols.unshift(entry);markMine(entry.id);qLast=entry;qCount++;qRecordTypes(entry.types);document.getElementById('q-count').textContent='이번 점검 '+qCount+'건';var last=document.getElementById('q-last');last.hidden=false;document.getElementById('q-last-label').textContent='✓ '+entry.plate+' 저장 완료';qGeneration++;qLocRequest++;qPhotoPending=0;qMetaPending=0;_ocrInProgress=false;qUncertain=null;qKnownPlate='';['fp','fr','fn','fdetail','forg','fz'].forEach(function(id){document.getElementById(id).value='';});entryPhotos=[];renderPhotoPreview();showOcrStatus('hide');setPlateHint('hide');qManualTime=false;qTimeLabel='등록 시각 자동';setDefaultDT();qTimeUI();selT=[];curSev='low';resetEntryLocation();buildTG();buildSev();updateRulePreview();buildOrgList();qFavBuild();qOrgCandidate();qDetailsUI();document.getElementById('q-details').open=false;document.getElementById('q-all-types').open=false;document.getElementById('ferr').style.display='none';updHdr();renderHist();renderStats();tfPlate();tfPreview();qReady();window.scrollTo({top:0,behavior:'smooth'});}
+function qSaveRecovery(){var eb=document.getElementById('ferr');eb.style.display='block';eb.textContent='서버 저장 결과를 확인하지 못했습니다. 입력을 유지합니다. 중복 벌점 방지를 위해 서버 이력을 확인하세요. ';var b=document.createElement('button');b.className='q-link';b.textContent='서버 이력 확인';b.onclick=async function(){if(qSaving||!qUncertain)return;qSaving=true;qReady();b.disabled=true;var pending=qUncertain;var data=await ld();qSaving=false;var found=data.find(function(v){return String(v.id)===String(pending.id);});if(found){qCommit(pending);showToast('서버에 저장된 기록 확인 완료','ok');}else{b.disabled=false;eb.firstChild.textContent='저장 기록을 확인하지 못했습니다. 서버 연결 및 이력을 별도로 확인하세요. ';qReady();if(!eb.querySelector('.q-retry')){var retry=document.createElement('button');retry.className='q-link q-retry';retry.textContent='미저장 확인 후 재시도 허용';retry.onclick=function(){if(confirm('서버에 이 기록이 저장되지 않았음을 확인했습니까? 중복 벌점이 발생할 수 있습니다.')){qUncertain=null;eb.style.display='none';qReady();}};eb.appendChild(retry);}}};eb.appendChild(b);}
+var qOldRule=updateRulePreview;updateRulePreview=function(){qOldRule.apply(this,arguments);qFavRender();qReady();};
+var qOldSev=buildSev;buildSev=function(){qOldSev.apply(this,arguments);qDetailsUI();};
+var qOldOrg=buildOrgList;buildOrgList=function(){qOldOrg.apply(this,arguments);qOrgCandidate();};
+document.getElementById('forg').addEventListener('input',qDetailsUI);document.getElementById('fr').addEventListener('input',qDetailsUI);document.getElementById('fz').addEventListener('input',function(){qLocationUI(true);});
+init(); qFavBuild(); qDetailsUI(); qReady();
 </script>
 </body>
 </html>
